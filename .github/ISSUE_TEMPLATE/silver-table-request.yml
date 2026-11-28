@@ -1,0 +1,56 @@
+name: AWS Silver Table Request
+description: Request new Silver (curated Iceberg) tables in the AWS lakehouse
+title: "[Silver Table Request] <namespace> - <table or source name>"
+labels: ["table-request", "aws", "silver"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Silver = curated Iceberg tables. Silver tables do not use LF-tags; provide the target namespace instead.
+        Do not paste credentials, connection strings or real data values into this issue.
+
+  - type: input
+    id: namespace
+    attributes:
+      label: Namespace
+      description: Target namespace (database) for the Silver table(s).
+    validations:
+      required: true
+
+  - type: textarea
+    id: source_sql
+    attributes:
+      label: Source table SQL (free-form)
+      description: |
+        Paste one or more CREATE TABLE statements or any free-form source column spec.
+        For a script with many tables, drag and drop the file into this box instead (or in addition).
+        GitHub accepts .txt, .zip, .csv, .log, .pdf and similar - rename a .sql script to .sql.txt or zip it.
+      render: sql
+    validations:
+      required: true
+
+  - type: textarea
+    id: silver_requirements
+    attributes:
+      label: Silver requirements
+      description: Primary key, business keys, SCD type, partitioning, column renames, derived columns and cast rules.
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes (PII columns, special handling)
+
+  - type: input
+    id: requester
+    attributes:
+      label: Requester and consuming team
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: No credentials or real data values are included in this issue.
+          required: true

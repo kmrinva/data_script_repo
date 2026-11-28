@@ -1,0 +1,79 @@
+name: AWS Bronze Table Request
+description: Request new Bronze (raw landing) tables in the AWS lakehouse
+title: "[Bronze Table Request] <domain> / <subject area> - <table or source name>"
+labels: ["table-request", "aws", "bronze"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bronze = raw, uncurated landing tables (`raw_` prefix, source column names preserved).
+        Do not paste credentials, connection strings or real data values into this issue.
+
+  - type: dropdown
+    id: lf_domain
+    attributes:
+      label: LF-tag level 1 - Domain
+      options:
+        - sales
+        - aftersales
+        - customer
+        - dealer
+    validations:
+      required: true
+
+  - type: dropdown
+    id: lf_subject_area
+    attributes:
+      label: LF-tag level 2 - Subject area
+      options:
+        - incentives
+        - warranty
+        - repairs
+        - Other (enter below)
+    validations:
+      required: true
+
+  - type: input
+    id: lf_subject_area_other
+    attributes:
+      label: Subject area (only if "Other" selected above)
+
+  - type: textarea
+    id: source_sql
+    attributes:
+      label: Source table SQL (free-form)
+      description: |
+        Paste one or more CREATE TABLE statements or any free-form source column spec.
+        For a script with many tables, drag and drop the file into this box instead (or in addition).
+        GitHub accepts .txt, .zip, .csv, .log, .pdf and similar - rename a .sql script to .sql.txt or zip it.
+      render: sql
+    validations:
+      required: true
+
+  - type: textarea
+    id: source_description
+    attributes:
+      label: Source system, location and load frequency
+      description: Source system, schema/file spec, S3 path if known, and how often it loads.
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes (PII columns, special handling)
+
+  - type: input
+    id: requester
+    attributes:
+      label: Requester and consuming team
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: No credentials or real data values are included in this issue.
+          required: true
