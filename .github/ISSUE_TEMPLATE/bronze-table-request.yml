@@ -38,6 +38,18 @@ body:
     attributes:
       label: Subject area (only if "Other" selected above)
 
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: The scripts are environment-specific. Select one.
+      options:
+        - dev
+        - qat
+        - prd
+    validations:
+      required: true
+
   - type: textarea
     id: source_sql
     attributes:
